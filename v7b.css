@@ -223,3 +223,9 @@ header .lg{width:120px;height:41px}
 .sco i,footer em,.seg button::before,.seg i{border-radius:99px}
 .inc .i{width:24px;height:24px;stroke-width:1.5}
 @media(max-width:940px){:root{--r:28px}.par i,.par.loc i{border-radius:20px}}
+
+/* passo a passo direto: titulo em uma linha no computador, equilibrado no celular */
+.lst li button>span{text-wrap:balance}.lst li button small{opacity:1}
+@media(max-width:940px){.jor:not(.quieta) .lst li button>span{display:block;width:100%;padding-right:58px;text-wrap:balance}}
+@media(min-width:941px){.lst li button{font-size:clamp(28px,2.78vw,46px)}}
+@media(min-width:941px) and (max-height:760px){.lst li button{font-size:clamp(28px,2.7vw,34px)}}
