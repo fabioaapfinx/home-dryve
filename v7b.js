@@ -71,8 +71,8 @@ itens.forEach((e,k)=>segs.children[k].onclick=e.firstChild.onclick=()=>{const t=
 const monta=mob=>{
 const W=mob?720:1360,H=mob?760:660;
 // posições de cada peça no palco, no computador e no celular
-const Q=mob?{pes:[360,505],sco:[360,648],dor:[0,1,2,3,4].map(k=>[620+k*260,262]),gen:[[84,170],[84,380],[84,590]],ped:[[331,170],[331,380],[331,590]],per:[392,236],nuc1:[610,380],nuc2:[360,370],nuc3:[158,380],eR:[168,288],nR:[6,12],mod:[[540,190],[540,380],[540,570]],nuc4:[360,86],of:[[122,440],[360,440],[598,440]],ofE:[190,400],ctr:[500,400],fot:[360,390],apo:[[142,196],[584,236],[142,586],[584,548]],d:[320,344,20,18]}
-:{pes:[115,440],sco:[115,566],dor:[0,1,2,3,4].map(k=>[335+k*225,236]),gen:[[290,112],[290,330],[290,548]],ped:[[530,112],[530,330],[530,548]],per:[716,330],nuc1:[1010,330],nuc2:[680,330],nuc3:[400,330],eR:[200,360,520],nR:[8,12,20],mod:[[940,120],[940,330],[940,540]],nuc4:[680,80],of:[[330,440],[680,440],[1030,440]],ofE:[480,330],ctr:[880,330],fot:[680,330],apo:[[376,206],[942,156],[376,454],[942,504]],d:[400,430,26,22]};
+const Q=mob?{pes:[360,505],sco:[360,648],dor:[0,1,2,3,4].map(k=>[620+k*260,262]),enc:[360,120],gen:[[76,64],[76,202],[76,340]],ped:[[364,64],[364,202],[364,340]],per:[360,366],nuc1:[360,616],nuc2:[360,370],nuc3:[158,380],eR:[168,288],nR:[6,12],mod:[[540,190],[540,380],[540,570]],nuc4:[360,86],of:[[122,440],[360,440],[598,440]],ofE:[190,400],ctr:[500,400],fot:[360,390],apo:[[142,196],[584,236],[142,586],[584,548]],d:[320,344,20,18]}
+:{pes:[115,440],sco:[115,566],dor:[0,1,2,3,4].map(k=>[335+k*225,236]),enc:[290,330],gen:[[290,112],[290,330],[290,548]],ped:[[530,112],[530,330],[530,548]],per:[716,330],nuc1:[1010,330],nuc2:[680,330],nuc3:[400,330],eR:[200,360,520],nR:[8,12,20],mod:[[940,120],[940,330],[940,540]],nuc4:[680,80],of:[[330,440],[680,440],[1030,440]],ofE:[480,330],ctr:[880,330],fot:[680,330],apo:[[376,206],[942,156],[376,454],[942,504]],d:[400,430,26,22]};
 const eN=.82,X='<svg class="i" viewBox="0 0 20 20"><path d="m6 6 8 8M14 6l-8 8"/></svg>';
 const curva=(a,b,k=.5)=>`M${a[0]} ${a[1]}C${a[0]+(b[0]-a[0])*k} ${a[1]} ${b[0]-(b[0]-a[0])*k} ${b[1]} ${b[0]} ${b[1]}`;
 // cada logo: anel, ângulo e posição; e quanto cada anel gira durante o passo
@@ -84,8 +84,8 @@ const fio=(n,d,o=1)=>`<path class="ln l${n}" pathLength="1" stroke-opacity="${o}
 palco.className='pl'+(mob?' m':' g');
 palco.innerHTML=`<svg viewBox="0 0 ${W} ${H}">
 <path class="rua" d="${mob?`M-300 ${Q.pes[1]}H1020`:`M${Q.pes[0]} ${Q.pes[1]}H${Q.dor[4][0]}`}"/>${mob?"":`<path class="ln l0" pathLength="1" d="M${Q.pes[0]} ${Q.pes[1]}H${Q.dor[4][0]}"/>`}
-${Q.gen.map((p,k)=>fio(1,`M${Q.ped[k][0]+(mob?166:150)} ${p[1]}C${Q.ped[k][0]+(mob?190:270)} ${p[1]} ${Q.nuc1[0]-(mob?120:230)} ${Q.nuc1[1]} ${Q.nuc1[0]-112*eN} ${Q.nuc1[1]}`)).join('')}
-<path class="ln l7" pathLength="1" d="M${Q.gen[1][0]+(mob?70:62)} ${Q.gen[1][1]}H${Q.nuc1[0]-112*eN}"/><path class="pul u7" pathLength="1" d="M${Q.nuc1[0]-112*eN} ${Q.nuc1[1]}H${Q.gen[1][0]+(mob?70:62)}"/>
+${Q.gen.map((p,k)=>fio(1,mob?`M${Q.ped[k][0]+200} ${p[1]}C${704-k*30} ${p[1]} ${704-k*30} ${Q.nuc1[1]} ${Q.nuc1[0]+112*eN} ${Q.nuc1[1]}`:`M${Q.ped[k][0]+150} ${p[1]}C${Q.ped[k][0]+270} ${p[1]} ${Q.nuc1[0]-230} ${Q.nuc1[1]} ${Q.nuc1[0]-112*eN} ${Q.nuc1[1]}`)).join('')}
+<path class="ln l7" pathLength="1" d="${mob?`M${Q.enc[0]} ${Q.enc[1]+70}V${Q.nuc1[1]-112*eN}`:`M${Q.enc[0]+62} ${Q.enc[1]}H${Q.nuc1[0]-112*eN}`}"/><path class="pul u7" pathLength="1" d="${mob?`M${Q.enc[0]} ${Q.nuc1[1]-112*eN}V${Q.enc[1]+70}`:`M${Q.nuc1[0]-112*eN} ${Q.nuc1[1]}H${Q.enc[0]+62}`}"/>
 ${Q.mod.map((m,k)=>fio(3,curva([mx+112*eN,my+(k-1)*30],[m[0]-(mob?150:170),m[1]]))).join('')}
 ${Q.of.map(o=>fio(4,`M${Q.nuc4[0]} ${Q.nuc4[1]+56}C${Q.nuc4[0]} ${Q.nuc4[1]+140} ${o[0]} ${Q.nuc4[1]+120} ${o[0]} ${o[1]-(mob?118:136)}`)).join('')}
 ${fio(5,`M${Q.ofE[0]+(mob?115:131)} ${Q.ofE[1]}H${Q.ctr[0]-(mob?160:165)}`)}
@@ -111,7 +111,7 @@ const ro=new ResizeObserver(mede);ro.observe(palco.parentNode);
 gsap.set(q('.n'),{xPercent:-50,yPercent:-50});
 const em=(s,[x,y],v={})=>gsap.set(s.map?s:q(s),{x,y,...v});
 // estado inicial
-em('.voc',Q.pes);em('.ola',[Q.per[0]+40,Q.per[1]],{opacity:.002,scale:.7});[0,1,2].forEach(k=>em('.q'+k,Q.gen[1],{opacity:.002,scale:.5}));em('.sco',Q.sco,{'--sc':.9,'--mal':0});Q.dor.forEach((d,k)=>em('.d'+k,d,{autoAlpha:.5}));gsap.set(q('.dor b'),{scale:0});
+em('.voc',Q.pes);em('.ola',mob?[Q.per[0],Q.per[1]+50]:[Q.per[0]+40,Q.per[1]],{opacity:.002,scale:.7});[0,1,2].forEach(k=>em('.q'+k,Q.enc,{opacity:.002,scale:.5}));em('.sco',Q.sco,{'--sc':.9,'--mal':0});Q.dor.forEach((d,k)=>em('.d'+k,d,{autoAlpha:.5}));gsap.set(q('.dor b'),{scale:0});
 gsap.set(q('.ln'),{strokeDashoffset:1,autoAlpha:0});Q.ped.forEach((p,k)=>em('.b'+k,[p[0]-50,p[1]],{opacity:.002,scale:.7}));em('.nuc',Q.nuc1,{opacity:.002,scale:.3});
 gsap.set(q('.an'),{autoAlpha:0});gsap.set(q('.or'),{opacity:.002});orb.forEach((o,i)=>gsap.set('.g'+i,{xPercent:-50,yPercent:-50,x:o.x,y:o.y,scale:.02}));
 Q.mod.forEach((m,k)=>em('.m'+k,[m[0]+(mob?260:330),m[1]],{opacity:.002}));gsap.set(q('.pul'),{autoAlpha:0});
@@ -133,9 +133,9 @@ if(!mob)T.set('.l0',{autoAlpha:1},.04);
 // 1 · o pedido
 // "você" se abre nas três pessoas: a história serve para qualquer uma
 T.to('.voc',{autoAlpha:0,scale:.7,duration:.07},1.05);
-const eP=mob?.8:.86;Q.gen.forEach((p,k)=>{T.to('.q'+k,{x:p[0],y:p[1],autoAlpha:1,scale:eP,ease:'power3.out',duration:.2},1.03+k*.02);T.to('.b'+k,{x:Q.ped[k][0],autoAlpha:1,scale:1,ease:'back.out(1.5)',duration:.16},1.14+k*.09);des(q('.l1')[k],1.5+k*.03,.16)});
+const eP=mob?.88:.86;Q.gen.forEach((p,k)=>{T.to('.q'+k,{x:p[0],y:p[1],autoAlpha:1,scale:eP,ease:'power3.out',duration:.2},1.03+k*.02);T.to('.b'+k,{x:Q.ped[k][0],autoAlpha:1,scale:1,ease:'back.out(1.5)',duration:.16},1.14+k*.09);des(q('.l1')[k],1.5+k*.03,.16)});
 // o balão anda sobre a haste, e a haste se recolhe atrás dele no mesmo ritmo
-Q.ped.forEach((p,k)=>{const L=q('.l1')[k],c=L.getTotalLength(),a=L.getPointAtLength(0),f=L.getPointAtLength(c),d0=a.x-p[0],d1=Math.hypot(Q.nuc1[0]-f.x,Q.nuc1[1]-f.y),n=24,X=[],Y=[],t=1.7+k*.035,d=.25;for(let i=0;i<=n;i++){const s=(d0+c+d1)*i/n-d0,u=Math.max(0,Math.min(1,s/c)),o=L.getPointAtLength(c*u);X.push(s<0?a.x+s:s>c?f.x+(s-c):o.x);Y.push(o.y)}T.to('.b'+k,{keyframes:{x:X,y:Y,easeEach:'none'},ease:'power1.in',duration:d},t);T.to(L,{strokeDashoffset:-1,ease:v=>Math.max(0,Math.min(1,((d0+c+d1)*v*v-d0)/c)),duration:d},t);T.to('.b'+k,{scale:.14,ease:'power1.inOut',duration:d},t);T.to('.b'+k,{autoAlpha:0,duration:.05},t+d-.05);T.to(L,{autoAlpha:0,duration:.01},t+d-.01)});T.to('.nuc',{scale:eN*1.09,duration:.06,yoyo:true,repeat:1},1.91);
+Q.ped.forEach((p,k)=>{const L=q('.l1')[k],c=L.getTotalLength(),a=L.getPointAtLength(0),f=L.getPointAtLength(c),d0=a.x-p[0],d1=Math.hypot(Q.nuc1[0]-f.x,Q.nuc1[1]-f.y),lado=Math.sign(Q.nuc1[0]-f.x),n=24,X=[],Y=[],t=1.7+k*.035,d=.25;for(let i=0;i<=n;i++){const s=(d0+c+d1)*i/n-d0,u=Math.max(0,Math.min(1,s/c)),o=L.getPointAtLength(c*u);X.push(s<0?a.x+s:s>c?f.x+lado*(s-c):o.x);Y.push(o.y)}T.to('.b'+k,{keyframes:{x:X,y:Y,easeEach:'none'},ease:'power1.in',duration:d},t);T.to(L,{strokeDashoffset:-1,ease:v=>Math.max(0,Math.min(1,((d0+c+d1)*v*v-d0)/c)),duration:d},t);T.to('.b'+k,{scale:.14,ease:'power1.inOut',duration:d},t);T.to('.b'+k,{autoAlpha:0,duration:.05},t+d-.05);T.to(L,{autoAlpha:0,duration:.01},t+d-.01)});T.to('.nuc',{scale:eN*1.09,duration:.06,yoyo:true,repeat:1},1.91);
 // 2 · a busca
 T.to(q('.pes'),{x:'-=170',autoAlpha:0,stagger:.02,duration:.22},2);T.to('.nuc',{x:nx,y:ny,'--ro':0,duration:.28},2.02);
 T.to(q('.an'),{autoAlpha:1,duration:.12},2.2);T.fromTo(q('.an i'),{scale:.4},{scale:1,stagger:.05,ease:'power3.out',duration:.36},2.2);T.set(q('.or'),{autoAlpha:1},2.24);T.to(q('.lgo'),{scale:1,stagger:mob?.012:.0055,ease:'back.out(1.7)',duration:.14},2.26);
@@ -169,11 +169,11 @@ Q.apo.forEach((a,k)=>T.to('.p'+k,{x:a[0],y:a[1],autoAlpha:1,scale:1,ease:'back.o
 T.to({}, {duration:.01},6.99);
 // o encontro: entra entre as portas e o passo 1, por isso tudo o que vem depois anda um passo
 T.shiftChildren(1,false,.97);
-{const [vx,vy]=Q.gen[1],dx=vx-(mob?Q.pes[0]:Q.dor[4][0]),dy=vy-Q.pes[1],cam={x:'+='+dx,y:'+='+dy,duration:.3};
+{const [vx,vy]=Q.enc,dx=vx-(mob?Q.pes[0]:Q.dor[4][0]),dy=vy-Q.pes[1],cam={x:'+='+dx,y:'+='+dy,duration:.3};
 // a câmera segue "você": as portas ficam para trás e o mesmo caminho continua até a Dryve
 T.to(q('.dor'),cam,.99);T.to(q('.l0,.rua'),{...cam},.99);T.to('.voc',{x:vx,y:vy,duration:.3},.99);T.to(q('.dor'),{autoAlpha:0,ease:'power1.in',duration:.2},1.02);T.to(q('.l0'),{autoAlpha:.45,duration:.2},1.02);T.to('.sco',{autoAlpha:0,y:'+=24',duration:.12},.99);
 des('.l7',1.24,.2,'power2.out');T.to('.nuc',{autoAlpha:1,scale:eN,ease:'power3.out',duration:.28},1.28);corre('.u7',1.44,.14);
-T.to('.voc',{'--mal':0,duration:.08},1.56);T.to('.voc',{scale:1.1,duration:.05,yoyo:true,repeat:1},1.56);T.to('.ola',{x:Q.per[0],autoAlpha:1,scale:1,ease:'back.out(1.5)',duration:.14},1.5);
+T.to('.voc',{'--mal':0,duration:.08},1.56);T.to('.voc',{scale:1.1,duration:.05,yoyo:true,repeat:1},1.56);T.to('.ola',{x:Q.per[0],y:Q.per[1],autoAlpha:1,scale:1,ease:'back.out(1.5)',duration:.14},1.5);
 T.to('.ola',{autoAlpha:0,scale:.8,duration:.07},1.99);T.to(q('.l7,.l0,.rua'),{autoAlpha:0,duration:.07},1.99)}
 if(calma){jor.classList.add('quieta');T.progress(.6176);jor.style.height='auto';$('.pal').style.cssText='position:relative;height:auto;min-height:100svh';itens.forEach(e=>e.classList.add('on'))}
 // deixa as imagens prontas antes de a cena chegar
