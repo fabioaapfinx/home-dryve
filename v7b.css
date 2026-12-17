@@ -23,7 +23,7 @@ header .w{display:flex;align-items:center;gap:24px;min-height:60px;padding:7px 8
 header .lg{position:relative;width:96px;height:33px;flex:none}header .lg img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s}header .lg img+img{opacity:0}
 header nav{display:flex;gap:4px;margin-inline:auto}header nav a{padding:10px 15px;border-radius:11px;font-size:16px;transition:background .2s}header nav a:hover{background:#ffffff24}
 header .cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:#fff;color:var(--azul);font-size:16px;white-space:nowrap}header .hb{display:none}
-header.j .w{background:#0b1c58eb;backdrop-filter:none;-webkit-backdrop-filter:none}header.s .w{color:var(--tinta);background:#ffffffd9;box-shadow:inset 0 0 0 1px #14161c14,0 10px 34px #14161c14}header.s .lg img{opacity:0}header.s .lg img+img{opacity:1}header.s .cta{background:var(--azul);color:#fff}header.s nav a:hover{background:var(--gelo)}
+header.j .w{background:#003bbf;backdrop-filter:none;-webkit-backdrop-filter:none}header.s .w{color:var(--tinta);background:#ffffffd9;box-shadow:inset 0 0 0 1px #14161c14,0 10px 34px #14161c14}header.s .lg img{opacity:0}header.s .lg img+img{opacity:1}header.s .cta{background:var(--azul);color:#fff}header.s nav a:hover{background:var(--gelo)}
 dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--noite);color:#fff}dialog>div{padding:22px 28px;height:100%;display:flex;flex-direction:column}dialog .dh{display:flex;justify-content:space-between;align-items:center}dialog .dh button{width:48px;height:48px;display:grid;place-items:center}dialog nav{margin:auto 0;display:grid}dialog nav a{padding:13px 0;font-size:34px;font-weight:300;letter-spacing:-.03em;border-bottom:1px solid #ffffff24}
 
 /* abertura */
@@ -150,7 +150,7 @@ main>section.sol{padding:0 6px}.sol>div{padding:var(--sp) 14px 0}.sol .cb{paddin
 @media(max-width:940px){.hero .lin{-webkit-mask:linear-gradient(#000 15%,#00000024 24%,transparent 34%);mask:linear-gradient(#000 15%,#00000024 24%,transparent 34%)}
 .fim>.fei{-webkit-mask:linear-gradient(#000 4%,transparent 31%);mask:linear-gradient(#000 4%,transparent 31%)}.fim>.pad{-webkit-mask:linear-gradient(#000 13%,transparent 21%);mask:linear-gradient(#000 13%,transparent 21%)}}
 /* jornada que anda sozinha: botão de pausa */
-.anda{position:absolute;right:0;bottom:0;z-index:2;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;color:#fff;background:#0b1c5899;box-shadow:inset 0 0 0 1px #ffffff2e;transition:opacity .4s,background .25s}.anda:hover{background:#17327f}.anda[hidden]{display:none}.anda.fim-j{opacity:0;pointer-events:none}
+.anda{position:absolute;right:0;bottom:0;z-index:2;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;color:#fff;background:#003bbf;box-shadow:inset 0 0 0 1px #ffffff2e;transition:opacity .4s,background .25s}.anda:hover{background:#17327f}.anda[hidden]{display:none}.anda.fim-j{opacity:0;pointer-events:none}
 @media(max-width:940px){.lst{position:relative}.anda{top:10px;right:0;bottom:auto;width:44px;height:44px}.lst ol{min-height:180px}.lst li button{padding-right:0;font-size:26px}.lst li button small{min-height:30px;margin-bottom:6px}.lst li div{grid-template-rows:1fr}}
 /* jornada no computador: a história no centro, um passo por vez embaixo, e a barra em partes */
 .seg{display:none}
