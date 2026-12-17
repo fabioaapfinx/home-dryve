@@ -266,3 +266,4 @@ main>section.jor{border-radius:var(--r);overflow:clip}
 .prc .w{padding-inline:var(--lado);max-width:calc(1312px + 2*var(--lado))}.grp{--mg:max(var(--lado),calc((100% - 1312px)/2))}.fm{padding-left:var(--lado);padding-right:var(--lado)}footer{padding-left:var(--lado);padding-right:var(--lado)}
 @media(max-width:940px){.prc .w{padding-inline:20px}.fm,footer{padding-left:26px;padding-right:26px}}
 @media(max-width:940px){.prc .w{padding-inline:24px}.fm,footer{padding-left:24px;padding-right:24px}.pal{padding-left:24px;padding-right:24px}}
+@media(max-width:940px){.grp{--mg:24px}}
