@@ -12,7 +12,7 @@ const quadro=n=>{raf=requestAnimationFrame(quadro);const dt=Math.min(50,n-ant);a
 // a página andou sem ser por aqui: é a pessoa (roda, dedo, teclado ou barra)
 if(Math.abs(a-(pos??y))>(pos===null?.6:2.5)){sentido=a>y?1:-1;espera(dedo?SOLTA:ESPERA)}y=a;
 const b=jor.getBoundingClientRect(),h=jor.offsetHeight-innerHeight,ini=b.top+a,fim=ini+h;bt.classList.toggle('fim-j',a>=fim-3);
-if(pausado||dedo||n<livre||b.top>2||a>fim+1||(sentido>0?a>=fim-1:a<=ini+1)||document.querySelector('dialog[open]')||jor.querySelector('li button:focus-visible,#segs button:focus-visible')){pos=null;vel=0;return}
+if(window.__salto||pausado||dedo||n<livre||b.top>2||a>fim+1||(sentido>0?a>=fim-1:a<=ini+1)||document.querySelector('dialog[open]')||jor.querySelector('li button:focus-visible,#segs button:focus-visible')){pos=null;vel=0;return}
 vel+=(sentido*h/8/PASSO-vel)*Math.min(1,dt/420);pos=Math.max(ini,Math.min(fim,(pos??a)+vel*dt));scrollTo({top:pos,behavior:'instant'});y=scrollY};
 addEventListener('wheel',e=>{if(e.deltaY)sentido=e.deltaY>0?1:-1;espera(ESPERA)},{passive:true});
 addEventListener('touchstart',()=>{dedo=true;pos=null;vel=0},{passive:true});

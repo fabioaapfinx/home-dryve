@@ -9,7 +9,7 @@ const G={ipva:'<path d="M5 3v18l2.300-1.500L9.700 21l2.300-1.500 2.300 1.500 2.4
 const i=k=>`<svg class="i" viewBox="0 0 20 20" aria-hidden="true">${P[k]}</svg>`,g=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${G[k]}</svg>`;
 
 /* ---------- conteúdo ---------- */
-$('#fita').innerHTML=Array(2).fill(Array(2).fill(['Carro por assinatura','Empréstimo CLT','Empréstimo na conta de luz','Atendimento com gente','Um pedido só']).flat().map(t=>`<li>${t}${i('est')}</li>`).join('')).join('');
+$('#fita').innerHTML=Array(2).fill(Array(4).fill(['Carro por assinatura','Empréstimo CLT','Empréstimo na conta de luz']).flat().map(t=>`<li>${t}${i('est')}</li>`).join('')).join('');
 const PASSOS=[["Problema", "Você vai de porta em porta", "Cada lugar pede uma coisa e dá uma resposta diferente. E cada consulta ao CPF pode pesar no seu score.", "Problema"], ["Solução", "A Dryve reúne tudo em um lugar só", "Carro por assinatura e empréstimo, com um cadastro só e sem burocracia.", "Solução"], ["Passo 1 de 6", "Você faz um pedido", "Carro maior, reforma ou contas em dia. Você explica uma vez só.", "Pedido"], ["Passo 2 de 6", "Buscamos as melhores opções", "Levamos o seu pedido a mais de 35 bancos, financeiras e locadoras.", "Busca"], ["Passo 3 de 6", "Separamos o que cabe no seu orçamento", "Comparamos os parceiros por prazo, parcela e condições. O que não compensa fica de fora.", "Parceiro"], ["Passo 4 de 6", "Enviamos a proposta no WhatsApp", "Você recebe prazo, parcela e condições, e lê com calma antes de decidir.", "Proposta"], ["Passo 5 de 6", "Você assina com a nossa ajuda", "Explicamos o contrato antes, sem surpresa. Você só assina se fizer sentido.", "Contrato"], ["Passo 6 de 6", "Não sumimos depois do contrato", "Dúvida, atraso ou renovação: você chama a Dryve, e nós respondemos.", "Depois"]];
 $('#passos').innerHTML='<i aria-hidden="true"></i>'+PASSOS.map(([n,t,d],k)=>`<li${k?'':' class="on"'}><button type="button"><small>${n}</small><span>${t}</span></button><div><p>${d}</p></div></li>`).join('');
 $('#inc').innerHTML=[['ipva','IPVA'],['seg','Seguro'],['man','Manutenção'],['docu','Documentação']].map(([k,t])=>`<li>${g(k)}${t}</li>`).join('');
@@ -186,3 +186,19 @@ window.__jor=T;return()=>{ro.disconnect();vista.disconnect();cancelAnimationFram
 if(window.gsap){const mm=gsap.matchMedia();mm.add('(max-width:940px)',()=>monta(true));mm.add('(min-width:941px)',()=>monta(false))}
 else{jor.classList.add('quieta');jor.style.height='auto';$('.pal').style.cssText='position:relative;height:auto';$('.pc').remove();itens.forEach(e=>e.classList.add('on'))}
 }
+
+/* ---------- links internos: direto ao ponto, sem passar por dentro da jornada ---------- */
+{const pg=document.querySelector('main'),sem=matchMedia('(prefers-reduced-motion:reduce)').matches;let vez=0;
+const vai=y=>scrollTo({top:y,behavior:'instant'}),max=()=>document.documentElement.scrollHeight-innerHeight;
+const fim=()=>{vez++;window.__salto=false;pg.classList.remove('troca')};
+['wheel','touchstart'].forEach(t=>addEventListener(t,()=>{if(window.__salto)fim()},{passive:true}));
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;const id=a.getAttribute('href').slice(1),alvo=document.getElementById(id);if(!alvo)return;
+e.preventDefault();history.pushState(null,'','#'+id);const eu=++vez,dest=()=>id==='inicio'?0:Math.max(0,Math.min(max(),alvo.getBoundingClientRect().top+scrollY));
+const foco=()=>{if(id!=='inicio'){alvo.tabIndex=-1;alvo.focus({preventScroll:true})}};
+if(sem){vai(dest());foco();return}
+window.__salto=true;const y0=scrollY,y1=dest(),jr=document.querySelector('#jornada'),jt=jr.getBoundingClientRect().top+scrollY,jb=jt+jr.offsetHeight-innerHeight,s=y1>y0?1:-1;
+const passa=Math.min(y0,y1)<jb-4&&Math.max(y0,y1)>jt+4,desliza=(de,ms,f)=>{const t0=performance.now();const q=n=>{if(eu!==vez)return;const k=Math.min(1,Math.max(0,(n-t0)/ms));vai(de+(dest()-de)*f(k));if(k<1)requestAnimationFrame(q);else{fim();foco()}};requestAnimationFrame(q)};
+const sai=k=>1-Math.pow(1-k,4),meio=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+if(!passa&&Math.abs(y1-y0)<innerHeight*3)return desliza(y0,Math.min(950,500+Math.abs(y1-y0)*.2),meio);
+pg.classList.remove('volta');pg.classList.add('troca');
+setTimeout(()=>{if(eu!==vez)return;const de=Math.max(0,Math.min(max(),dest()-s*Math.min(140,innerHeight*.16)));vai(de);requestAnimationFrame(()=>{pg.classList.add('volta');pg.classList.remove('troca');desliza(de,750,sai)})},210)})}
