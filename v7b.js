@@ -93,14 +93,14 @@ ${[.95,.7,.48,.3,.16].map((o,k)=>fio(6,ded(k),o)).join('')}
 </svg>
 ${Q.dor.map((d,k)=>`<div class="n dor d${k}"><i></i>${['Banco','Financeira','Locadora','Outro banco','Outra locadora'][k]}<b>${X}${['Não é aqui','Falta um papel','Volte amanhã','Não aprovado','Ligue depois'][k]}</b><u></u></div>`).join('')}
 <div class="n sco"><span>Seu score</span><b><svg class="i" viewBox="0 0 20 20"><path d="M10 4v12M5 11l5 5 5-5"/></svg>Caindo</b><i></i></div>
-${['pai','reforma','contas'].map((f,k)=>`<div class="n pes q${k}"><img src="img/j-rosto-${f}.webp" alt=""></div>`).join('')}
+${['pai','reforma','contas'].map((f,k)=>`<div class="n pes q${k}"><img src="img/j-rosto-${f}.webp?v=1217b" alt=""></div>`).join('')}
 <div class="n voc">Você</div>
 <div class="n ped ola">Oi! Do que você precisa?</div>
 ${['Preciso de um carro maior','Quero reformar a casa','Preciso pôr as contas em dia'].map((t,k)=>`<div class="n ped b${k}">${t}</div>`).join('')}
-${[['car','Locadora','Carro maior','pai'],['banco','Banco','Reforma da casa','reforma'],['banco','Banco','Contas em dia','contas']].map(([k,t,p,r],n)=>`<div class="n mod m${n}"><img src="img/j-rosto-${r}.webp" alt=""><span><small>${p}</small>${t}</span>${g(k)}</div>`).join('')}
-${[['SUV por assinatura','j-suv','Plano de 24 meses','pai'],['Empréstimo CLT','j-azulejo','Parcela na folha','reforma'],['Empréstimo na conta de luz','j-conta','Parcela na fatura','contas']].map(([t,f,p,r],n)=>`<div class="n of o${n}"><div class="ci${n?' ch':''}"><img src="img/${f}.webp" alt=""></div><img class="rt" src="img/j-rosto-${r}.webp" alt=""><h3>${t}</h3><p>${p}</p><span class="ok">${i('ok')}</span></div>`).join('')}
+${[['car','Locadora','Carro maior','pai'],['banco','Banco','Reforma da casa','reforma'],['banco','Banco','Contas em dia','contas']].map(([k,t,p,r],n)=>`<div class="n mod m${n}"><img src="img/j-rosto-${r}.webp?v=1217b" alt=""><span><small>${p}</small>${t}</span>${g(k)}</div>`).join('')}
+${[['SUV por assinatura','j-suv','Plano de 24 meses','pai'],['Empréstimo CLT','j-azulejo','Parcela na folha','reforma'],['Empréstimo na conta de luz','j-conta','Parcela na fatura','contas']].map(([t,f,p,r],n)=>`<div class="n of o${n}"><div class="ci${n?' ch':''}"><img src="img/${f}.webp?v=1217b" alt=""></div><img class="rt" src="img/j-rosto-${r}.webp?v=1217b" alt=""><h3>${t}</h3><p>${p}</p><span class="ok">${i('ok')}</span></div>`).join('')}
 <div class="n ctr"><h3>Contrato</h3>${['Prazo','Parcela','Condições'].map(t=>`<u>${t}${i('ok')}</u>`).join('')}<svg class="as" viewBox="0 0 200 84"><path class="ln" pathLength="1" d="M6 58C22 20 40 6 44 22S22 78 34 70 62 30 70 40 60 68 72 62 92 34 98 44 92 66 104 58 126 30 132 42 124 64 140 56 168 36 192 40"/></svg><span class="ok">${i('ok')}</span><div class="rb">Assinatura</div></div>
-<div class="n fot"><img src="img/j-pai-filho-2x.webp" alt=""><i></i></div>
+<div class="n fot"><img src="img/j-pai-filho-2x.webp?v=1217b" alt=""><i></i></div>
 ${[['duv','Dúvidas'],['doc','Contrato'],['rel','Entrega'],['vai','Renovação']].map(([k,t],n)=>`<div class="n apo p${n}">${g(k)}${t}</div>`).join('')}
 <div class="cam"><div class="an" style="left:${nx}px;top:${ny}px"><u class="var" style="--r:${Q.eR.at(-1)+(mob?60:70)}px"></u>${[...Q.eR,...(mob?[]:[680,840])].map((r,k)=>`<i class="a${k}" style="left:${-r}px;top:${-r}px;width:${2*r}px;height:${2*r}px"></i>`).join('')}</div>
 ${Q.nR.map((_,an)=>`<div class="or r${an}" style="left:${nx}px;top:${ny}px">${orb.map((o,i)=>{if(o.an!==an)return"";const[n,f,c,l]=PARC[i<PARC.length?i:i-15];return`<div class="lgo g${i}" style="--c:${c};--w:${l}%">${f?`<img class="br" src="img/${f}" alt="">`:`<b>${n}</b>`}<div class="ace a-${i}">${f?`<img src="img/${f}" alt="">`:`<b>${n}</b>`}</div></div>`}).join("")}</div>`).join("")}</div>
