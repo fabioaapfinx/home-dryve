@@ -257,3 +257,12 @@ main>section.jor{margin:0}
 .pal{padding-left:var(--lado);padding-right:var(--lado)}
 @media(min-width:941px) and (max-height:760px){.hero{min-height:max(500px,calc(100svh - 93px))}}
 @media(max-width:940px){.hero{padding-left:24px;padding-right:24px;min-height:calc(100svh - 71px)}.pal{padding-left:22px;padding-right:22px}}
+
+/* parceiros e bloco final tambem de ponta a ponta; jornada com cantos de 28 px */
+main>section.prc{padding:10px 0}
+.fim{margin-left:0;margin-right:0;margin-bottom:0;border-radius:var(--r) var(--r) 0 0}
+main>section.jor{border-radius:var(--r);overflow:clip}
+@media(max-width:940px){main>section.prc{padding:6px 0}}
+.prc .w{padding-inline:var(--lado);max-width:calc(1312px + 2*var(--lado))}.grp{--mg:max(var(--lado),calc((100% - 1312px)/2))}.fm{padding-left:var(--lado);padding-right:var(--lado)}footer{padding-left:var(--lado);padding-right:var(--lado)}
+@media(max-width:940px){.prc .w{padding-inline:20px}.fm,footer{padding-left:26px;padding-right:26px}}
+@media(max-width:940px){.prc .w{padding-inline:24px}.fm,footer{padding-left:24px;padding-right:24px}.pal{padding-left:24px;padding-right:24px}}
