@@ -202,3 +202,6 @@ const sai=k=>1-Math.pow(1-k,4),meio=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 if(Math.abs(y1-y0)<innerHeight*.5||!passa&&id!=='jornada'&&Math.abs(y1-y0)<innerHeight*3)return desliza(y0,Math.min(950,500+Math.abs(y1-y0)*.2),meio);
 pg.classList.remove('volta');pg.classList.add('troca');
 setTimeout(()=>{if(eu!==vez)return;const de=Math.max(0,Math.min(max(),dest()-s*Math.min(140,innerHeight*.16)));vai(de);requestAnimationFrame(()=>{pg.classList.add('volta');pg.classList.remove('troca');desliza(de,750,sai)})},210)})}
+
+/* o nome Dryve nos titulos: espaco normal entre as letras */
+document.querySelectorAll('h1,h2,#passos li button span').forEach(h=>{const w=document.createTreeWalker(h,4),ns=[];let n;while(n=w.nextNode())if(n.data.includes('Dryve')&&!n.parentElement.closest('.nm'))ns.push(n);ns.forEach(n=>{const f=document.createDocumentFragment();n.data.split(/(Dryve)/).forEach(p=>{if(p==='Dryve'){const s=document.createElement('span');s.className='nm';s.textContent=p;f.append(s)}else if(p)f.append(p)});n.replaceWith(f)})});

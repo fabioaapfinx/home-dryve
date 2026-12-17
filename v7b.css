@@ -247,3 +247,5 @@ header .lg{width:120px;height:41px}
 /* links internos: a seção começa no topo da tela */
 main>section[id]{scroll-margin-top:-96px}main>section[id]:focus{outline:none}
 main.troca{opacity:0;transition:opacity .2s ease-in}main.volta{transition:opacity .5s ease-out}
+
+.nm{letter-spacing:0}
