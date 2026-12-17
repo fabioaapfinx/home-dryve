@@ -199,6 +199,6 @@ if(sem){vai(dest());foco();return}
 window.__salto=true;const y0=scrollY,y1=dest(),jr=document.querySelector('#jornada'),jt=jr.getBoundingClientRect().top+scrollY,jb=jt+jr.offsetHeight-innerHeight,s=y1>y0?1:-1;
 const passa=Math.min(y0,y1)<jb-4&&Math.max(y0,y1)>jt+4,desliza=(de,ms,f)=>{const t0=performance.now();const q=n=>{if(eu!==vez)return;const k=Math.min(1,Math.max(0,(n-t0)/ms));vai(de+(dest()-de)*f(k));if(k<1)requestAnimationFrame(q);else{fim();foco()}};requestAnimationFrame(q)};
 const sai=k=>1-Math.pow(1-k,4),meio=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-if(!passa&&Math.abs(y1-y0)<innerHeight*3)return desliza(y0,Math.min(950,500+Math.abs(y1-y0)*.2),meio);
+if(Math.abs(y1-y0)<innerHeight*.5||!passa&&id!=='jornada'&&Math.abs(y1-y0)<innerHeight*3)return desliza(y0,Math.min(950,500+Math.abs(y1-y0)*.2),meio);
 pg.classList.remove('volta');pg.classList.add('troca');
 setTimeout(()=>{if(eu!==vez)return;const de=Math.max(0,Math.min(max(),dest()-s*Math.min(140,innerHeight*.16)));vai(de);requestAnimationFrame(()=>{pg.classList.add('volta');pg.classList.remove('troca');desliza(de,750,sai)})},210)})}
