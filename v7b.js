@@ -205,3 +205,17 @@ setTimeout(()=>{if(eu!==vez)return;const de=Math.max(0,Math.min(max(),dest()-s*M
 
 /* o nome Dryve nos titulos: espaco normal entre as letras */
 document.querySelectorAll('h1,h2,#passos li button span').forEach(h=>{const w=document.createTreeWalker(h,4),ns=[];let n;while(n=w.nextNode())if(n.data.includes('Dryve')&&!n.parentElement.closest('.nm'))ns.push(n);ns.forEach(n=>{const f=document.createDocumentFragment();n.data.split(/(Dryve)/).forEach(p=>{if(p==='Dryve'){const s=document.createElement('span');s.className='nm';s.textContent=p;f.append(s)}else if(p)f.append(p)});n.replaceWith(f)})});
+
+/* barra de rolagem flutuante (computador com mouse) */
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+const b=document.createElement('div'),t=document.createElement('i'),de=document.documentElement;b.className='barra';b.setAttribute('aria-hidden','true');b.append(t);document.body.append(b);
+let tm,arr=null;const med=()=>{const vh=innerHeight,sh=de.scrollHeight,h=Math.max(48,vh*vh/sh);return{vh,sh,h,max:sh-vh}};
+const pos=()=>{const m=med();b.style.display=m.max>1?'':'none';t.style.height=m.h+'px';t.style.transform=`translateY(${m.max>0?scrollY/m.max*(m.vh-m.h):0}px)`};
+const mostra=()=>{b.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('on'),1200)};
+const vai=y=>scrollTo({top:y,behavior:'instant'});
+addEventListener('scroll',()=>{pos();mostra()},{passive:true});addEventListener('resize',pos);new ResizeObserver(pos).observe(document.body);
+t.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();t.setPointerCapture(e.pointerId);arr={y:e.clientY,s:scrollY};b.classList.add('arr')});
+t.addEventListener('pointermove',e=>{if(!arr)return;const m=med();vai(arr.s+(e.clientY-arr.y)*m.max/(m.vh-m.h))});
+const solta=()=>{arr=null;b.classList.remove('arr')};t.addEventListener('pointerup',solta);t.addEventListener('pointercancel',solta);
+b.addEventListener('pointerdown',e=>{if(e.target!==b)return;const m=med();vai((e.clientY-m.h/2)/(m.vh-m.h)*m.max)});
+pos();mostra()})();
