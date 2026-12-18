@@ -353,6 +353,12 @@ header.j .w{background:#003bbff5;-webkit-backdrop-filter:none;backdrop-filter:no
 /* textos dos cartoes sem palavra sozinha na ultima linha */
 .pil .te>p{text-wrap:balance;max-width:30em}
 
+/* ver mais do faq */
+.per .mais{display:inline-flex;align-items:center;gap:6px;margin:-14px 0 28px;color:var(--azul);font-size:16px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .25s}
+.per .mais:hover{text-decoration-color:currentColor}
+.per .mais .i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s}
+.per .mais:hover .i{translate:2px -2px}
+
 /* cada secao numa tela (computador) */
 .par{height:calc(var(--t)*var(--l,3) + (var(--l,3) - 1)*16px + 20px)}
 @media(min-width:941px){
