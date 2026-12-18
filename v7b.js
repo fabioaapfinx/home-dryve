@@ -221,7 +221,7 @@ b.addEventListener('pointerdown',e=>{if(e.target!==b)return;const m=med();vai((e
 pos();mostra()})();
 
 /* +1 milhao: conta de 0 mil ate 1 milhao a partir de 0,9 s (sem animacao para quem pede menos movimento) */
-(()=>{const b=document.querySelector('.prova b');if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+(()=>{const b=document.querySelector('.prova b');if(!b||document.documentElement.classList.contains('carrega')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const pr=b.parentElement,em=b.querySelector('em'),i=b.querySelector('i');if(!em||!i)return;
 if(getComputedStyle(pr).justifySelf==='end'){pr.style.width=pr.offsetWidth+'px';b.classList.add('fe')}
 pr.classList.add('contando');b.classList.add('conta');em.textContent='0';i.textContent=' mil';
