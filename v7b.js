@@ -242,3 +242,6 @@ addEventListener('wheel',()=>{mexeu=true},{passive:true});addEventListener('keyd
 if('onscrollend' in window)addEventListener('scrollend',assenta);
 else addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(assenta,160)},{passive:true});
 })();
+
+/* solucoes: os cartoes param logo abaixo do titulo */
+(()=>{const sol=document.querySelector('.sol'),cb=sol&&sol.querySelector('.cb');if(!cb)return;const m=()=>{const t=cb.getBoundingClientRect().top,fim=Math.max(...[...cb.children].map(k=>k.getBoundingClientRect().bottom)),gap=Math.max(18,Math.min(48,innerHeight*.034));sol.style.setProperty('--cbh',Math.round(fim-t+gap)+'px')};new ResizeObserver(m).observe(cb);addEventListener('resize',m);m()})();
