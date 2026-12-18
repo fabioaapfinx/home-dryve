@@ -7,9 +7,9 @@ const ic=n=>`<svg class="i" viewBox="0 0 20 20" aria-hidden="true">${{pausa:'<pa
 // quem é locadora; todo o resto trabalha com crédito
 const LOC=['Localiza','Movida','Unidas','LM'];let pausado=false;const ligas=[],pz=$('#pz');
 $$('.par').forEach(p=>{const loc=p.dataset.g==='loc',S=loc?-1:1,LISTA=PARC.filter(a=>LOC.includes(a[0])===loc);if(loc)LISTA.sort((a,b)=>LOC.indexOf(a[0])-LOC.indexOf(b[0]));let nasc=0;
- const L0=+p.dataset.linhas||5;let linhas=L0;let g={},off=0,vel=0,quadro=0,ant=0,visivel=false,pega=null,foco=null,f={x:0,y:0},ts=[];
+ const linhas=+p.dataset.linhas||5;let g={},off=0,vel=0,quadro=0,ant=0,visivel=false,pega=null,foco=null,f={x:0,y:0},ts=[];
  p.insertAdjacentHTML('beforebegin',`<ul class="vh">${LISTA.map(a=>`<li>${a[0]}</li>`).join('')}</ul>`);p.innerHTML='<div aria-hidden="true"></div>';const cx=$('div',p);
- const monta=()=>{const w=p.clientWidth,cel=innerWidth<=940,t=cel?86:Math.round(Math.max(60,Math.min(124,innerHeight*.095))),gap=cel?12:16,tw=loc?t*1.75:t,n0=Math.ceil(w/(tw+gap))+3,C=loc?Math.ceil(n0/LISTA.length)*LISTA.length:Math.max(12,n0);const L=cel||innerHeight>=1000?L0:Math.min(L0,2),mudou=L!==linhas;linhas=L;p.style.setProperty('--l',linhas);const novo=g.C!==C||mudou;g={w,t,tw,pt:t+gap,px:tw+gap,C,cel,h:p.clientHeight};p.style.setProperty('--t',t+'px');
+ const monta=()=>{const w=p.clientWidth,cel=w<760,t=cel?86:124,gap=cel?12:16,tw=loc?t*1.75:t,n0=Math.ceil(w/(tw+gap))+3,C=loc?Math.ceil(n0/LISTA.length)*LISTA.length:Math.max(12,n0);const novo=g.C!==C;g={w,t,tw,pt:t+gap,px:tw+gap,C,cel,h:p.clientHeight};p.style.setProperty('--t',t+'px');
   if(novo){cx.innerHTML='';ts=[];for(let r=0;r<linhas;r++)for(let c=0;c<C;c++){const [n,a,b,l]=LISTA[(c+r*C)%LISTA.length];const e=document.createElement('i');e.style.cssText=`--c:${b};--w:${loc?l*.74:l}%`;e.innerHTML=a?`<img src="img/${a}" alt="" draggable="false">`:n;cx.append(e);ts.push({e,c,r,d:-1})}}
   if(!foco)f={x:w/2,y:g.pt*linhas/2};pinta()};
  const pinta=()=>{const {w,t,tw,pt,px,C,cel}=g,tot=C*px,idade=calma?9:nasc?(performance.now()-nasc)/1000:0;for(const o of ts){let x=((o.c*px-off)%tot+tot)%tot;if(x>tot/2)x-=tot;if(Math.abs(x)>w/2+tw){if(o.v!==0){o.e.style.visibility='hidden';o.v=0}continue}if(o.v!==1){o.e.style.visibility='visible';o.v=1}
@@ -25,6 +25,6 @@ $$('.par').forEach(p=>{const loc=p.dataset.g==='loc',S=loc?-1:1,LISTA=PARC.filte
  for(const n of['pointerup','pointercancel'])p.addEventListener(n,()=>{if(pega){pega=null;p.classList.remove('pega');if(calma)vel=0;liga()}});
  let sy=scrollY;addEventListener('scroll',()=>{const d=scrollY-sy;sy=scrollY;if(visivel&&!pausado&&!calma&&!pega){vel=Math.max(-260,Math.min(260,vel+d*.9*S));liga()}},{passive:true});
  ligas.push(liga);
- new IntersectionObserver(([e])=>{visivel=e.isIntersecting;if(visivel){ant=performance.now();if(!nasc)nasc=ant+120;liga()}},{threshold:.12}).observe(p);const med=new ResizeObserver(monta);med.observe(p);addEventListener('resize',monta);monta()});
+ new IntersectionObserver(([e])=>{visivel=e.isIntersecting;if(visivel){ant=performance.now();if(!nasc)nasc=ant+120;liga()}},{threshold:.12}).observe(p);const med=new ResizeObserver(monta);med.observe(p);monta()});
 const rot=()=>{pz.innerHTML=ic(pausado?'play':'pausa');pz.setAttribute('aria-label',(pausado?'Retomar':'Pausar')+' o movimento dos logos')};rot();pz.hidden=calma;pz.onclick=()=>{pausado=!pausado;rot();ligas.forEach(f=>f())};
 }
