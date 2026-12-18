@@ -229,3 +229,16 @@ const t0=Math.max(performance.now(),900),dur=1700;
 const fim=()=>{em.textContent='1';i.textContent=' milhão';b.classList.remove('conta');i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');const sp=pr.querySelector('span');pr.classList.remove('contando');if(sp)sp.classList.add('pop');setTimeout(()=>{pr.style.width='';b.classList.remove('fe')},60)};
 const passo=now=>{const k=Math.max(0,(now-t0)/dur);if(k>=1)return fim();const v=Math.round((1-Math.pow(1-k,4))*1000);if(v>=1000)return fim();em.textContent=String(v);requestAnimationFrame(passo)};
 requestAnimationFrame(passo)})();
+
+/* encaixe leve: ao parar de rolar perto do comeco de uma secao que cabe na tela, ela assenta no topo (computador) */
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const secs=[...document.querySelectorAll('main>section')].filter(s=>!s.classList.contains('jor'));const jor=document.querySelector('#jornada');
+let t,meu=false,mexeu=false;
+const assenta=()=>{if(meu){meu=false;return}if(!mexeu||window.__salto)return;mexeu=false;const H=innerHeight;
+ if(jor){const b=jor.getBoundingClientRect();if(b.top<H*.5&&b.bottom>H*.5)return}
+ let alvo=null,dist=1e9;for(const s of secs){const r=s.getBoundingClientRect();if(r.height>H+2)continue;const d=Math.abs(r.top);if(d<dist){dist=d;alvo=r}}
+ if(alvo&&dist>2&&dist<H*.2){meu=true;scrollTo({top:scrollY+alvo.top,behavior:'smooth'})}};
+addEventListener('wheel',()=>{mexeu=true},{passive:true});addEventListener('keydown',e=>{if(/Arrow|Page|Space| /.test(e.key))mexeu=true});
+if('onscrollend' in window)addEventListener('scrollend',assenta);
+else addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(assenta,160)},{passive:true});
+})();
