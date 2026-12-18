@@ -332,6 +332,16 @@ header.j .w{background:#003bbfeb;backdrop-filter:blur(18px);-webkit-backdrop-fil
 @keyframes toque{from{opacity:0;transform:scale(.9)}20%{opacity:1;transform:none}to{opacity:0}}
 @media(max-width:940px){.ctl{margin:2px 0 12px;gap:12px}.ctl .seg{display:flex;gap:6px}.ctl .seg span{display:none}.ctl .seg button{flex:1;height:30px;position:relative}.ctl .seg button::before,.ctl .seg button i{content:"";position:absolute;left:0;right:0;top:14px;height:2px;border-radius:2px;background:#ffffff38}.ctl .seg button i{display:block;background:#fff;transform:scaleX(0);transform-origin:0 50%}#passos{border-top:0}#passos>i{display:none}.ctl .anda{width:40px;height:40px;margin-top:-5px}.ctl .seg{transition:opacity .3s}.jor.no-fim .ctl .seg{opacity:0;pointer-events:none}.segue{top:-4px;height:42px}}
 
+/* faixa de produtos robusta no Safari */
+.fita{position:relative;-webkit-mask:none;mask:none}
+.fita::before,.fita::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:1;pointer-events:none}
+.fita::before{left:0;background:linear-gradient(90deg,#fff,#fff0)}
+.fita::after{right:0;background:linear-gradient(270deg,#fff,#fff0)}
+.fita ul{animation-name:fita3d;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+@keyframes fita3d{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.fita:hover ul{animation-play-state:running}
+@media(hover:hover) and (pointer:fine){.fita:hover ul{animation-play-state:paused}}
+
 /* cada secao numa tela (computador) */
 .par{height:calc(var(--t)*var(--l,3) + (var(--l,3) - 1)*16px + 20px)}
 @media(min-width:941px){
