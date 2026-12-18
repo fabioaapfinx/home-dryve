@@ -5,12 +5,12 @@ const jor=document.querySelector('#jornada'),bt=document.querySelector('#anda'),
 if(jor&&bt&&!calma&&window.gsap){
 const PASSO=4400,ESPERA=380,SOLTA=520,REVER=800; // ms por passo; pausa depois da roda; do dedo; e de rolar para cima
 const ic=p=>`<svg class="i" viewBox="0 0 20 20" aria-hidden="true">${p?'<path d="M7 4.500 15 10l-8 5.500Z"/>':'<path d="M7 5v10M13 5v10"/>'}</svg>`;
-let pausado=false,dedo=false,sentido=1,livre=0,y=scrollY,pos=null,vel=0,ant=0,raf=0;
+let mexeuEm=0;for(const ev of['wheel','touchstart','touchmove','touchend','keydown','pointerdown'])addEventListener(ev,()=>{mexeuEm=performance.now()},{passive:true,capture:true});let pausado=false,dedo=false,sentido=1,livre=0,y=scrollY,pos=null,vel=0,ant=0,raf=0;
 const sg=document.createElement('a');sg.className='segue';sg.href='#parceiros';sg.tabIndex=-1;sg.setAttribute('aria-hidden','true');sg.innerHTML='Continue rolando<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M5.500 11.500 10 16l4.500-4.500"/></svg>';bt.after(sg);{const sgs=document.querySelector('#segs');if(sgs){const ctl=document.createElement('div');ctl.className='ctl';sgs.before(ctl);ctl.append(bt,sgs)}}let espiou=false,noFim=false;const espia=()=>{const b=jor.getBoundingClientRect(),fim=b.top+scrollY+jor.offsetHeight-innerHeight;if(Math.abs(scrollY-fim)<6&&!dedo&&!pausado&&!window.__salto)scrollTo({top:fim+64,behavior:'smooth'})};const mostra=()=>{bt.innerHTML=noFim?'<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.500 10a5.500 5.500 0 1 0 1.900-4.200M4.500 3.500V7H8"/></svg>':ic(pausado);bt.setAttribute('aria-label',noFim?'Assistir de novo':pausado?'Continuar a animação':'Pausar a animação')};mostra();bt.hidden=false;
 const espera=ms=>{livre=Math.max(livre,performance.now()+(sentido<0?Math.max(ms,REVER):ms));pos=null;vel=0};
-const quadro=n=>{raf=requestAnimationFrame(quadro);const dt=Math.min(50,n-ant);ant=n;const a=scrollY;
+const quadro=n=>{raf=requestAnimationFrame(quadro);const dt=Math.min(160,n-ant);ant=n;const a=scrollY;
 // a página andou sem ser por aqui: é a pessoa (roda, dedo, teclado ou barra)
-if(Math.abs(a-(pos??y))>(pos===null?.6:2.5)){sentido=a>y?1:-1;espera(dedo?SOLTA:ESPERA)}y=a;
+{const d=Math.abs(a-(pos??y));if(d>(pos===null?.6:2.5)&&(d>60||dedo||performance.now()-mexeuEm<1500||pos===null)){sentido=a>y?1:-1;espera(dedo?SOLTA:ESPERA)}}y=a;
 const b=jor.getBoundingClientRect(),h=jor.offsetHeight-innerHeight,ini=b.top+a,fim=ini+h;bt.classList.toggle('fim-j',a>=fim-3);if((a>=fim-3)!==noFim){noFim=a>=fim-3;jor.classList.toggle('no-fim',noFim);sg.tabIndex=noFim?0:-1;sg.setAttribute('aria-hidden',noFim?'false':'true');mostra()}if(a<fim-h/16)espiou=false;
 if(window.__salto||pausado||dedo||n<livre||b.top>2||a>fim+1||(sentido>0?a>=fim-1:a<=ini+1)||document.querySelector('dialog[open]')||jor.querySelector('li button:focus-visible,#segs button:focus-visible')){pos=null;vel=0;return}
 vel+=(sentido*h/8/PASSO-vel)*Math.min(1,dt/420);pos=Math.max(ini,Math.min(fim,(pos??a)+vel*dt));if(sentido>0&&pos>=fim-1.5&&!espiou){espiou=true;setTimeout(espia,900)}scrollTo({top:pos,behavior:'instant'});y=scrollY};

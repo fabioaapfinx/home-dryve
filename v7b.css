@@ -342,6 +342,9 @@ header.j .w{background:#003bbfeb;backdrop-filter:blur(18px);-webkit-backdrop-fil
 .fita:hover ul{animation-play-state:running}
 @media(hover:hover) and (pointer:fine){.fita:hover ul{animation-play-state:paused}}
 
+/* menu sobre a jornada sem desfoque (mais leve no Safari) */
+header.j .w{background:#003bbff5;-webkit-backdrop-filter:none;backdrop-filter:none}
+
 /* cada secao numa tela (computador) */
 .par{height:calc(var(--t)*var(--l,3) + (var(--l,3) - 1)*16px + 20px)}
 @media(min-width:941px){
