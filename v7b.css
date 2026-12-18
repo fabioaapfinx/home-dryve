@@ -277,3 +277,16 @@ main>section.jor{border-radius:var(--r);overflow:clip}
 
 /* seta para baixo: no hover desce um pouco, sem girar */
 .b.baixo:hover span{transform:translateY(3px)}
+
+/* rodape: titulos de coluna menores, links maiores, telefone em destaque, redes com icone */
+footer h3{font-size:14px;letter-spacing:.01em;color:#ffffffe6;margin-bottom:16px}
+footer li a,footer li span{font-size:16px}
+footer .rd a{gap:12px}
+footer .ri{width:20px;height:20px;flex:none}
+footer .at .tel a{font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1.1}
+footer .at .hr span{min-height:0;margin:2px 0 10px;font-size:14px;color:#ffffffe6}
+.jur .leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px}
+.jur .leg p{margin-right:auto}
+.jur .leg a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
+.jur .leg a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:940px){.jur .leg{flex-direction:column;align-items:flex-start;gap:0}.jur .leg p{margin:0 0 6px}footer .at .tel a{font-size:28px}}
