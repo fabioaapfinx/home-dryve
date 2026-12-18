@@ -313,3 +313,6 @@ footer .at .hr span{min-height:0;margin:2px 0 10px;font-size:14px;color:#ffffffe
 /* espaco do "Continue rolando" no ultimo passo */
 @media(min-width:941px){#passos li:last-child p{padding-right:216px}}
 @media(max-width:940px){.segue{top:4px;height:42px}}
+
+/* menu sobre a jornada: quase solido */
+header.j .w{background:#003bbfeb;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
