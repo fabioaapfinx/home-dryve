@@ -274,3 +274,6 @@ main>section.jor{border-radius:var(--r);overflow:clip}
 .barra i{position:absolute;top:0;right:3px;width:6px;border-radius:8px;background:rgba(4,16,52,.42);box-shadow:0 0 0 1px rgba(255,255,255,.45);opacity:0;transition:opacity .35s,width .15s,right .15s}
 .barra.on i,.barra:hover i,.barra.arr i{opacity:1}
 .barra:hover i,.barra.arr i{width:9px;right:2px;background:rgba(4,16,52,.55)}
+
+/* seta para baixo: no hover desce um pouco, sem girar */
+.b.baixo:hover span{transform:translateY(3px)}
