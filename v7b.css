@@ -290,3 +290,12 @@ footer .at .hr span{min-height:0;margin:2px 0 10px;font-size:14px;color:#ffffffe
 .jur .leg a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
 .jur .leg a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:940px){.jur .leg{flex-direction:column;align-items:flex-start;gap:0}.jur .leg p{margin:0 0 6px}footer .at .tel a{font-size:28px}}
+
+/* +1 milhao: contagem no lugar do giro do 1 */
+@media(prefers-reduced-motion:no-preference){.prova .d1 em{animation:none}.prova u{animation-delay:.9s}.prova i{animation-delay:.9s}}
+.prova b.conta{font-variant-numeric:tabular-nums lining-nums}
+.prova b.fe{display:flex;justify-content:flex-end;align-items:baseline;white-space:nowrap}
+.prova b.fe>*{flex:none}
+.prova i.pop{animation:chega .7s cubic-bezier(.16,1,.3,1) both}
+.prova.contando span{opacity:0;animation:none}
+.prova span.pop{animation:chega 1s cubic-bezier(.16,1,.3,1) both}

@@ -219,3 +219,13 @@ t.addEventListener('pointermove',e=>{if(!arr)return;const m=med();vai(arr.s+(e.c
 const solta=()=>{arr=null;b.classList.remove('arr')};t.addEventListener('pointerup',solta);t.addEventListener('pointercancel',solta);
 b.addEventListener('pointerdown',e=>{if(e.target!==b)return;const m=med();vai((e.clientY-m.h/2)/(m.vh-m.h)*m.max)});
 pos();mostra()})();
+
+/* +1 milhao: conta de 0 mil ate 1 milhao a partir de 0,9 s (sem animacao para quem pede menos movimento) */
+(()=>{const b=document.querySelector('.prova b');if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const pr=b.parentElement,em=b.querySelector('em'),i=b.querySelector('i');if(!em||!i)return;
+if(getComputedStyle(pr).justifySelf==='end'){pr.style.width=pr.offsetWidth+'px';b.classList.add('fe')}
+pr.classList.add('contando');b.classList.add('conta');em.textContent='0';i.textContent=' mil';
+const t0=Math.max(performance.now(),900),dur=1700;
+const fim=()=>{em.textContent='1';i.textContent=' milhão';b.classList.remove('conta');i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');const sp=pr.querySelector('span');pr.classList.remove('contando');if(sp)sp.classList.add('pop');setTimeout(()=>{pr.style.width='';b.classList.remove('fe')},60)};
+const passo=now=>{const k=Math.max(0,(now-t0)/dur);if(k>=1)return fim();const v=Math.round((1-Math.pow(1-k,4))*1000);if(v>=1000)return fim();em.textContent=String(v);requestAnimationFrame(passo)};
+requestAnimationFrame(passo)})();
