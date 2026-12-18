@@ -309,3 +309,7 @@ footer .at .hr span{min-height:0;margin:2px 0 10px;font-size:14px;color:#ffffffe
 @keyframes desce{50%{transform:translateY(4px)}}
 .jor.no-fim .seg button:last-child span::after{content:"\2713";margin-left:8px}
 @media(max-width:940px){.segue{top:10px;bottom:auto;height:44px;padding:0 12px 0 16px;font-size:15px}}
+
+/* espaco do "Continue rolando" no ultimo passo */
+@media(min-width:941px){#passos li:last-child p{padding-right:216px}}
+@media(max-width:940px){.segue{top:4px;height:42px}}
