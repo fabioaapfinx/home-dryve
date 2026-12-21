@@ -1,6 +1,6 @@
-/* tela de carregamento: "mil e milhão". O número tem no máximo três algarismos e só a palavra muda
-   (+1 mil ... +999 mil, +1 milhão, +2 milhões, +3 milhões). Na metade ele voa para o lugar do número da
-   abertura sem parar de contar, no mesmo tamanho de fonte, e pousa já escrito "+3 milhões". */
+/* tela de carregamento: "algarismo que rola". "milhões" fica fixo e o algarismo gira como um contador,
+   de 0 a 3. Na metade o número voa para o lugar do número da abertura sem parar de girar, no mesmo
+   tamanho de fonte, e pousa já escrito "+3 milhões". */
 (()=>{const H=document.documentElement,c=document.querySelector('.carga');if(!c)return;
 const alvo=document.querySelector('.prova b'),leg=document.querySelector('.prova span');
 const acaba=()=>{H.classList.remove('espera');alvo&&alvo.classList.add('pronto');leg&&leg.classList.add('pop');c.remove()};
@@ -9,11 +9,11 @@ const hero=document.querySelector('.hero');if(hero){const g=getComputedStyle(her
 const b=c.querySelector('b'),em=b.querySelector('em'),i=b.querySelector('i'),ano=c.querySelector('.ano'),bar=c.querySelector('.tl s');
 // mesmo tamanho de fonte do número da abertura, do começo ao fim
 b.style.fontSize=getComputedStyle(alvo).fontSize;
-const DUR=3600,KF=.5,t0=Math.max(performance.now(),350);let voou=false,fim=false;
-const texto=k=>{if(k<.45){const a=k/.45;return[String(Math.max(1,Math.round(1+998*(1-Math.pow(1-a,2))))),' mil']}
- const m=k<.66?1:k<.86?2:3;return[String(m),m===1?' milhão':' milhões']};
-const troca=(n,u)=>{if(i.textContent!==u){i.textContent=u;i.animate([{opacity:0,transform:'translateY(.3em)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.16,1,.3,1)'});if(u!==' mil')em.animate([{opacity:0,transform:'translateY(.3em)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.16,1,.3,1)'})}
- if(em.textContent!==n)em.textContent=n};
+const DUR=3000,KF=.5,t0=Math.max(performance.now(),350);let voou=false,fim=false;
+// o rolo: 0, 1, 2, 3 empilhados numa janela da altura de um algarismo
+// um "0" invisível segura a largura e a linha de base; a coluna gira por cima e o recorte mostra só um algarismo
+em.innerHTML='<span class="rolo"><span class="ph">0</span><span class="col">'+[0,1,2,3].map(n=>'<span class="d">'+n+'</span>').join('')+'</span></span>';
+const rolo=em.querySelector('.rolo .col');
 const voa=()=>{voou=true;setTimeout(()=>H.classList.remove('espera'),450);
  const s=b.getBoundingClientRect(),t=alvo.getBoundingClientRect();
  c.querySelectorAll('.leg,.tl').forEach(x=>x.animate([{opacity:1},{opacity:0,transform:'translateY(10px)'}],{duration:320,easing:'ease',fill:'forwards'}));
@@ -24,11 +24,11 @@ const voa=()=>{voou=true;setTimeout(()=>H.classList.remove('espera'),450);
  const cor=getComputedStyle(c).backgroundColor;c.style.backgroundImage='none';
  c.animate([{backgroundColor:cor},{backgroundColor:'rgba(0,79,255,0)'}],{duration:800,delay:120,easing:'ease',fill:'forwards'});
  b.animate([{transform:'none'},{transform:`translate(${t.right-s.right}px,${t.bottom-s.bottom}px)`}],{duration:(1-KF)*DUR,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'})};
-const passo=now=>{const k=Math.min(1,Math.max(0,(now-t0)/DUR)),e=1-Math.pow(1-k,4);
+const passo=now=>{const k=Math.min(1,Math.max(0,(now-t0)/DUR)),e=1-Math.pow(1-k,3);
  bar.style.transform=`scaleX(${e})`;ano.textContent=2019+Math.floor(e*7+1e-6);
- const[n,u]=texto(k);troca(n,u);
+ const g=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;rolo.style.transform=`translateY(${-g*3}em)`;
  if(k>=KF&&!voou)voa();
  if(k<1)return requestAnimationFrame(passo);
  if(!fim){fim=true;em.textContent='3';i.textContent=' milhões';setTimeout(acaba,60)}};
-i.textContent=' mil';em.textContent='0';
+i.textContent=' milhões';
 requestAnimationFrame(passo)})();

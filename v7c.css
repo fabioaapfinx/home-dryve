@@ -17,3 +17,8 @@ html.carrega .prova b{opacity:0}
 html.carrega .prova b.pronto{opacity:1}
 html.carrega .prova span.pop{animation:chega 1s cubic-bezier(.16,1,.3,1) both!important}
 @media(prefers-reduced-motion:reduce){.carga{display:none}html.espera{overflow:auto}html.carrega .prova b,html.carrega .prova span{opacity:1}}
+
+.carga .rolo{display:inline-block;position:relative;line-height:1;clip-path:inset(0)}
+.carga .rolo .ph{visibility:hidden}
+.carga .rolo .col{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.carga .rolo .d{display:block;height:1em;line-height:1;text-align:center}
