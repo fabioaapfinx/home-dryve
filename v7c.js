@@ -26,7 +26,7 @@ const voa=()=>{voou=true;setTimeout(()=>H.classList.remove('espera'),450);
  b.animate([{transform:'none'},{transform:`translate(${t.right-s.right}px,${t.bottom-s.bottom}px)`}],{duration:(1-KF)*DUR,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'})};
 const passo=now=>{const k=Math.min(1,Math.max(0,(now-t0)/DUR)),e=1-Math.pow(1-k,3);
  bar.style.transform=`scaleX(${e})`;ano.textContent=2019+Math.floor(e*7+1e-6);
- const g=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;rolo.style.transform=`translateY(${-g*3}em)`;
+ const g=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;rolo.style.transform=`translateY(${-g*3*1.2}em)`;
  if(k>=KF&&!voou)voa();
  if(k<1)return requestAnimationFrame(passo);
  if(!fim){fim=true;em.textContent='3';i.textContent=' milhões';setTimeout(acaba,60)}};
